@@ -141,6 +141,10 @@
                 </nav>
 
                 <div class="flex items-center gap-4">
+                    <button id="lang-toggle" type="button" aria-label="Cambiar idioma / Change language" class="interactive-btn inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-mono font-bold border border-bordercolor bg-zinc-900/60 hover:border-cyan-500/50 transition-all">
+                        <i class="fa-solid fa-globe text-zinc-500"></i>
+                        <span data-lang-opt="es">ES</span><span class="text-zinc-600">/</span><span data-lang-opt="en">EN</span>
+                    </button>
                     <a href="#contact" class="interactive-btn hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-mono font-bold bg-cyan-950/60 text-cyan-400 border border-cyan-800/60 hover:bg-cyan-900/50 hover:text-white transition-all">
                         &gt; INIT_CONTACT
                     </a>
@@ -171,7 +175,7 @@
                 </h1>
                 
                 <p class="text-lg md:text-xl text-zinc-400 mb-8 max-w-2xl font-normal leading-relaxed">
-                    Somos <strong class="text-white font-semibold">bit8 development</strong>. Creamos aplicaciones móviles, videojuegos inmersivos y software multiplataforma de alto rendimiento con estética moderna y precisión de ingeniería.
+                    Somos <strong class="text-white font-semibold">bit8 development</strong>. Creamos aplicaciones móviles, videojuegos inmersivos y software multiplataforma de alto rendimiento con estética cyberpunk y precisión de ingeniería.
                 </p>
 
                 <div class="flex flex-wrap gap-4 w-full sm:w-auto">
@@ -807,6 +811,134 @@
         }
 
         animateParticles();
+    </script>
+
+    <!-- Selector de idioma ES / EN -->
+    <script>
+    (function () {
+        // El HTML está escrito en español; este diccionario traduce cada texto al inglés.
+        const EN = {
+            'Aplicaciones & Juegos': 'Apps & Games',
+            'Especialidades': 'Specialties',
+            'Contacto': 'Contact',
+            'Somos': 'We are',
+            '. Creamos aplicaciones móviles, videojuegos inmersivos y software multiplataforma de alto rendimiento con estética cyberpunk y precisión de ingeniería.': '. We build mobile apps, immersive video games and high-performance cross-platform software with a cyberpunk aesthetic and engineering precision.',
+            'EXPLORAR PORTAFOLIO': 'EXPLORE PORTFOLIO',
+            'PROPONER PROYECTO': 'PROPOSE A PROJECT',
+            'Descargas (Sale Notes)': 'Downloads (Sale Notes)',
+            'Apps & Juegos Propios': 'Own Apps & Games',
+            'Multiplataforma': 'Cross-Platform',
+            '// DESARROLLO PROPIO ACTIVO': '// ACTIVE IN-HOUSE DEVELOPMENT',
+            'Suite de Aplicaciones & Juegos': 'Apps & Games Suite',
+            'Diseñado desde cero para Android, iOS, Web y Escritorio. Eficiencia, velocidad y control total de datos.': 'Built from scratch for Android, iOS, Web and Desktop. Efficiency, speed and full control over your data.',
+            'Sale Notes (Productividad)': 'Sale Notes (Productivity)',
+            'Total Apps Publicadas': 'Total Published Apps',
+            '7 Apps/Juegos': '7 Apps/Games',
+            'Portafolio de Creación Propia': 'In-House Portfolio',
+            'Apps & Juegos Desarrollados': 'Apps & Games We Built',
+            'Explora nuestra colección exclusiva de 7 aplicaciones de productividad, seguridad, rompecabezas procedurales y juegos arcade multiplataforma.': 'Explore our exclusive collection of 7 apps spanning productivity, security, procedural puzzles and cross-platform arcade games.',
+            'Productividad': 'Productivity',
+            '19k+ Descargas': '19k+ Downloads',
+            'Notas de venta y gestión comercial ligera para negocios con control de inventario offline-first y tickets instantáneos.': 'Lightweight sales notes and business management for shops, with offline-first inventory control and instant tickets.',
+            'PRÓXIMAMENTE': 'COMING SOON',
+            'INSTALAR': 'INSTALL',
+            'Seguridad': 'Security',
+            'Bóveda Privada': 'Private Vault',
+            'Bóveda digital privada para almacenar y gestionar credenciales y datos de acceso con encriptación local segura.': 'Private digital vault to store and manage credentials and access data with secure local encryption.',
+            'Tableros Infinitos': 'Infinite Boards',
+            'Juego / Puzzle': 'Game / Puzzle',
+            'Juego avanzado de Sudoku con generación procedural infinita de tableros y control de dificultad adaptativo.': 'Advanced Sudoku game with infinite procedural board generation and adaptive difficulty control.',
+            'Reflejos Extremos': 'Extreme Reflexes',
+            'Juego / Arcade': 'Game / Arcade',
+            'Juego arcade de reflejos extremos donde un solo toque en el momento preciso desvía oleadas de amenazas espaciales.': 'Extreme-reflex arcade game where a single, perfectly timed tap deflects waves of space threats.',
+            'ACELERÓMETRO': 'ACCELEROMETER',
+            'App Interactiva': 'Interactive App',
+            'Movimiento': 'Motion',
+            'Simulador interactivo de efectos de sonido estilo látigo con integración del acelerómetro para respuestas gestuales.': 'Interactive whip sound-effect simulator with accelerometer integration for gesture-based responses.',
+            'Juego / Táctil': 'Game / Touch',
+            'Física': 'Physics',
+            'Experiencia táctil inmersiva de fluidos y colores mezclando tintas en gravedad cero para resolver rompecabezas.': 'Immersive touch experience of fluids and colors: mix inks in zero gravity to solve puzzles.',
+            '50 NIVELES': '50 LEVELS',
+            '50 Niveles': '50 Levels',
+            'Arcade minimalista de bloques: apunta, lanza y rebota la bola a través de la puerta para destruir estructuras geométricas a lo largo de 50 niveles.': 'Minimalist block arcade: aim, launch and bounce the ball through the gate to destroy geometric structures across 50 levels.',
+            'Capacidades Técnicas': 'Technical Capabilities',
+            'Arquitectura & Desarrollo': 'Architecture & Development',
+            'Tecnologías de punta y estándares de ingeniería exigentes para cada ecosistema.': 'Cutting-edge technologies and demanding engineering standards for every ecosystem.',
+            'Desarrollo nativo e híbrido optimizado para iOS y Android con rendimiento fluido de 60 FPS.': 'Native and hybrid development optimized for iOS and Android with smooth 60 FPS performance.',
+            'Creación de videojuegos interactivos, mecánicas de arcade y rompecabezas procedurales.': 'Interactive video game creation, arcade mechanics and procedural puzzles.',
+            'Aplicaciones de escritorio robustas para Windows y macOS enfocadas en productividad y comercios.': 'Robust desktop applications for Windows and macOS focused on productivity and retail businesses.',
+            'Plataformas web de alta velocidad, PWAs interactivas y arquitecturas backend seguras.': 'High-speed web platforms, interactive PWAs and secure backend architectures.',
+            'Canal Directo': 'Direct Channel',
+            '¿Interesado en nuestras aplicaciones, juegos o desarrollo a la medida? Envíanos un mensaje directo al núcleo del estudio.': 'Interested in our apps, games or custom development? Send a direct message to the studio\u2019s core.',
+            'IDENTIFICADOR / NOMBRE': 'IDENTIFIER / NAME',
+            'CORREO ELECTRÓNICO': 'EMAIL',
+            'MENSAJE / REQUERIMIENTO': 'MESSAGE / REQUIREMENTS',
+            '> TRANSMITIR MENSAJE': '> SEND MESSAGE'
+        };
+        const EN_PLACEHOLDERS = {
+            'Tu nombre o empresa': 'Your name or company',
+            'tu@correo.com': 'you@email.com',
+            'Cuéntanos sobre tu proyecto...': 'Tell us about your project...'
+        };
+        const META_DESC = {
+            es: 'Estudio de desarrollo de software independiente. Creamos aplicaciones móviles, videojuegos y software multiplataforma de alto rendimiento.',
+            en: 'Independent software development studio. We build mobile apps, video games and high-performance cross-platform software.'
+        };
+
+        const STORAGE_KEY = 'bit8-lang';
+        const norm = s => s.replace(/\s+/g, ' ').trim();
+
+        // Guardar los nodos de texto originales (español) una sola vez
+        const items = [];
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+            acceptNode(n) {
+                const tag = n.parentNode.nodeName;
+                if (tag === 'SCRIPT' || tag === 'STYLE') return NodeFilter.FILTER_REJECT;
+                return EN[norm(n.nodeValue)] ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+            }
+        });
+        while (walker.nextNode()) {
+            const node = walker.currentNode;
+            const raw = node.nodeValue;
+            items.push({
+                node,
+                lead: raw.match(/^\s*/)[0],
+                trail: raw.match(/\s*$/)[0],
+                es: norm(raw)
+            });
+        }
+        const fields = [...document.querySelectorAll('[placeholder]')].map(el => ({ el, es: el.getAttribute('placeholder') }));
+        const metaDesc = document.querySelector('meta[name="description"]');
+
+        function applyLang(lang) {
+            items.forEach(i => {
+                i.node.nodeValue = i.lead + (lang === 'en' ? EN[i.es] : i.es) + i.trail;
+            });
+            fields.forEach(f => {
+                f.el.setAttribute('placeholder', lang === 'en' ? (EN_PLACEHOLDERS[f.es] || f.es) : f.es);
+            });
+            if (metaDesc) metaDesc.setAttribute('content', META_DESC[lang]);
+            document.documentElement.lang = lang;
+            document.querySelectorAll('[data-lang-opt]').forEach(o => {
+                const active = o.dataset.langOpt === lang;
+                o.classList.toggle('text-cyan-400', active);
+                o.classList.toggle('text-zinc-500', !active);
+            });
+            try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+        }
+
+        let lang = 'es';
+        try { lang = localStorage.getItem(STORAGE_KEY) || ''; } catch (e) {}
+        if (lang !== 'es' && lang !== 'en') {
+            lang = (navigator.language || 'es').toLowerCase().startsWith('en') ? 'en' : 'es';
+        }
+        applyLang(lang);
+
+        document.getElementById('lang-toggle').addEventListener('click', () => {
+            lang = lang === 'es' ? 'en' : 'es';
+            applyLang(lang);
+        });
+    })();
     </script>
 </body>
 </html>
